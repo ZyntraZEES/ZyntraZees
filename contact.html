@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Contact | Zyntra Zees</title>
+	<link rel="stylesheet" href="page.css">
+</head>
+<body>
+	<nav>
+		<a class="brand" href="index.html"><img class="brand-mark" src="logo.png" alt="Zyntra Zees logo"><span class="brand-word">&gt; ZYNTRA<span>_</span>ZEES</span></a>
+		<ul id="site-menu" class="nav-links"><li><a href="about.html">About</a></li><li><a href="skills.html">Skills</a></li><li><a href="projects.html">Projects</a></li><li><a href="team.html">Team</a></li><li><a href="services.html">Services</a></li><li><a class="active" href="contact.html">Contact</a></li></ul>
+		<span class="nav-cta nav-spacer" aria-hidden="true">Start a project</span>
+	<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation"><span></span><span></span><span></span></button></nav>
+	<main>
+		<div class="eyebrow">Contact</div>
+		<h1>Let's build<br><span>something.</span></h1>
+		<div class="contact-grid">
+			<div><p class="lead">Briefly explain your project details, and we will reply back to your Gmail within one business day.</p><div class="card"><p>EMAIL<br><strong>zyntrazees@gmail.com</strong></p><p>AVAILABLE<br><strong>Mon - Sat, 10:00 - 19:00</strong></p><p>BASED<br><strong>Remote-first team</strong></p></div></div>
+			<form id="form" class="card" action="https://api.web3forms.com/submit" method="POST">
+				<input type="hidden" name="access_key" value="b7086a3f-908e-41c6-8358-41b32d79e9c6">
+				<div class="field"><label for="name">Name</label><input id="name" name="name" type="text" placeholder="Your name" required></div>
+				<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@company.com" required></div>
+				<div class="field"><label for="message">Project details</label><textarea id="message" name="message" rows="5" placeholder="What are you building?" required></textarea></div>
+				<button type="submit">Send message</button>
+				<p id="result" aria-live="polite"></p>
+			</form>
+		</div>
+	</main>
+	<footer>&copy; 2026 ZYNTRA ZEES - Full Stack Web Devs</footer>
+	<script>
+		const form = document.getElementById('form');
+		const result = document.getElementById('result');
+		const submitBtn = form.querySelector('button[type="submit"]');
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			result.textContent = 'Sending...';
+			submitBtn.disabled = true;
+			try {
+				const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+				const data = await response.json();
+				if (response.ok && data.success) {
+					result.textContent = 'Form submitted successfully.';
+					form.reset();
+				} else {
+					result.textContent = data.message || 'Message could not be sent.';
+				}
+			} catch (error) {
+				result.textContent = 'Something went wrong. Please try again.';
+			} finally {
+				submitBtn.disabled = false;
+			}
+		});
+	</script>
+<script>const navToggle=document.querySelector('.nav-toggle');const siteMenu=document.getElementById('site-menu');if(navToggle&&siteMenu){navToggle.addEventListener('click',()=>{const isOpen=navToggle.getAttribute('aria-expanded')==='true';navToggle.setAttribute('aria-expanded',String(!isOpen));navToggle.setAttribute('aria-label',isOpen?'Open navigation':'Close navigation');siteMenu.classList.toggle('is-open',!isOpen)});siteMenu.addEventListener('click',event=>{if(event.target.closest('a')){navToggle.setAttribute('aria-expanded','false');navToggle.setAttribute('aria-label','Open navigation');siteMenu.classList.remove('is-open')}})}</script></body>
+</html>
